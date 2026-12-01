@@ -4,26 +4,40 @@
 \usepackage[spanish,es-tabla]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{booktabs}
-\usepackage[margin=1.65cm,top=1.55cm,bottom=1.65cm]{geometry}
+\usepackage[margin=1.55cm,top=1.65cm,bottom=1.5cm]{geometry}
+\usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 
-\setlength{\parskip}{3pt}
-\setlength{\parindent}{1em}
-\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
-\setlength{\floatsep}{6pt plus 2pt minus 2pt}
-\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textit{Universidad Distrital Francisco José de Caldas}}
+\rhead{\small\textit{NN vs. PINN -- Fundamentos de Ciencias de Sistemas}}
+\rfoot{\thepage}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
 
-\title{\vspace{-1.1cm}\textbf{Predicción de los estados de un sistema no lineal: redes neuronales informadas por la física frente a redes neuronales convencionales}\\[2pt]
-\large Modelo de competencia cíclica de tres especies de May--Leonard}
-\author{Sergio Nicolas Osorio Guevara \quad Cód.\ 20241020073\\[2pt]
-\small Video: \texttt{[ENLACE\_YOUTUBE]} \quad|\quad Código: \url{https://github.com/Nicolxsy/proyecto-pinn-may-leonard}}
-\date{}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{1em}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
 
 \begin{document}
-\maketitle
-\vspace{-0.7cm}
+
+\begin{center}
+    {\small\textbf{Universidad Distrital Francisco José de Caldas} $\cdot$ Facultad de Ingeniería $\cdot$ Ingeniería de Sistemas $\cdot$ Fundamentos de Ciencias de Sistemas}\\[3pt]
+    \rule{\linewidth}{0.5mm}\\[4pt]
+    {\large\textbf{Predicción de los estados de un sistema no lineal: redes neuronales informadas por la física frente a redes neuronales convencionales}}\\[2pt]
+    {\normalsize\textbf{Modelo de competencia cíclica de tres especies de May--Leonard}}\\[3pt]
+    \rule{\linewidth}{0.5mm}\\[4pt]
+    {\small Sergio Nicolas Osorio Guevara -- Cód.\ 20241020073}\\[2pt]
+    {\footnotesize Video: \texttt{[ENLACE\_YOUTUBE]} \quad|\quad Código: \url{https://github.com/Nicolxsy/proyecto-pinn-may-leonard}}
+\end{center}
+\vspace{-0.25cm}
 
 \section{Introducción}
 
@@ -42,16 +56,16 @@ La solución de referencia $x(t)$ se integró con Runge--Kutta adaptativo (\text
 
 \section{Análisis de resultados}
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.96\textwidth]{../outputs/figures/fig1_referencia_fase.pdf}
+\includegraphics[width=0.84\textwidth]{../outputs/figures/fig1_referencia_fase.pdf}
 \caption{Solución de referencia del sistema May--Leonard en $[0, T]$ con $T=40.0$ (izquierda) y trayectoria en el espacio de fase 3D convergiendo al equilibrio interior $x^* \approx (0.3636, 0.3636, 0.3636)^T$ (derecha).}
 \label{fig:ref_fase}
 \end{figure}
 
-La Figura~\ref{fig:ref_fase} ilustra la dinámica de referencia del sistema ecológico: la especie inicial dominante $x_1(0)=0.70$ suprime a $x_2$ mientras cede ante $x_3$, generando rotaciones cíclicas amortiguadas en el espacio de fase 3D alrededor de $x^*$. En el Cuadro~\ref{tab:exp2_5} se resumen los errores $\epsilon_k$ por zona y cantidad de datos $N$, junto con los tiempos de entrenamiento cronometrados en GPU. En la zona de interpolación $[0, 20.0]$, la PINN-global supera sistemáticamente a la NN para todo $N$, alcanzando errores medios $\bar{\epsilon}_{\text{int}}$ entre $0.0062$ ($N=20$) y $0.0137$ ($N=5$), frente a $0.0424$--$0.1340$ de la NN; por tanto, ni siquiera con $N=50$ observaciones ruidosas ($\bar{\epsilon}_{\text{int}}=0.0576$) la NN alcanza a la PINN-global ($\bar{\epsilon}_{\text{int}}=0.0087$), debido a que la regularización física filtra el ruido de medición. En extrapolación $(20.0, 40.0]$, la NN diverge severamente ($\bar{\epsilon}_{\text{ext}}$ entre $1.2642$ y $5.4069$, empeorando al incrementar $N$ por sobreajuste local), mientras la PINN-global mantiene el error acotado entre $0.0685$ ($N=5$) y $0.0935$ ($N=50$).
+La Figura~\ref{fig:ref_fase} ilustra la dinámica de referencia del sistema ecológico: la especie inicial dominante $x_1(0)=0.70$ suprime a $x_2$ mientras cede ante $x_3$, generando rotaciones cíclicas amortiguadas en el espacio de fase 3D alrededor de $x^*$. En la Tabla~\ref{tab:exp2_5} se resumen los errores $\epsilon_k$ por zona y cantidad de datos $N$, junto con los tiempos de entrenamiento cronometrados en GPU. En la zona de interpolación $[0, 20.0]$, la PINN-global supera sistemáticamente a la NN para todo $N$, alcanzando errores medios $\bar{\epsilon}_{\text{int}}$ entre $0.0062$ ($N=20$) y $0.0137$ ($N=5$), frente a $0.0424$--$0.1340$ de la NN; por tanto, ni siquiera con $N=50$ observaciones ruidosas ($\bar{\epsilon}_{\text{int}}=0.0576$) la NN alcanza a la PINN-global ($\bar{\epsilon}_{\text{int}}=0.0087$), debido a que la regularización física filtra el ruido de medición. En extrapolación $(20.0, 40.0]$, la NN diverge severamente ($\bar{\epsilon}_{\text{ext}}$ entre $1.2642$ y $5.4069$, empeorando al incrementar $N$ por sobreajuste local), mientras la PINN-global mantiene el error acotado entre $0.0685$ ($N=5$) y $0.0935$ ($N=50$).
 
-\begin{table}[t]
+\begin{table}[H]
 \centering
 \caption{Error normalizado $\epsilon_k$ en interpolación $[0, 20.0]$ y extrapolación $(20.0, 40.0]$, y tiempo de entrenamiento ($s$) para NN y PINN-global en $N \in \{5, 10, 20, 50\}$ ($M=400$, RTX~3050).}
 \label{tab:exp2_5}
@@ -73,18 +87,18 @@ $N$ & Modelo & $\epsilon_1^{\text{int}}$ & $\epsilon_2^{\text{int}}$ & $\epsilon
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.98\textwidth]{../outputs/figures/fig2_predicciones_N20.pdf}
+\includegraphics[width=0.88\textwidth]{../outputs/figures/fig2_predicciones_N20.pdf}
 \caption{Predicciones de $x_1(t)$, $x_2(t)$ y $x_3(t)$ para $N=20$ observaciones ruidosas sobre la solución de referencia, comparando NN, PINN-local (colocación en $[0, 20.0]$) y PINN-global (colocación en $[0, 40.0]$).}
 \label{fig:pred_n20}
 \end{figure}
 
 La Figura~\ref{fig:pred_n20} evidencia cualitativamente la diferencia entre los tres enfoques para $N=20$. Mientras la NN ajusta de forma oscilante los puntos observados y crece sin acotamiento físico tras $t=20.0$, la PINN-global reproduce fielmente la fase y el amortiguamiento en todo $[0, 40.0]$. Al restringir los $M=400$ puntos de colocación a $[0, T/2]$ (PINN-local, tiempo $55.86\text{ s}$), el error de interpolación cae a $\bar{\epsilon}_{\text{int}} = 0.0026$ ($\epsilon = [0.0029, 0.0024, 0.0024]$), pero fuera del dominio de colocación la predicción se degrada hasta $\bar{\epsilon}_{\text{ext}} = 0.6029$ ($\epsilon = [0.8013, 0.1948, 0.8127]$). Esto demuestra que la extrapolación de datos observados en $(T/2, T]$ solo resulta precisa cuando las restricciones de la EDO se imponen también sobre dicho intervalo; cuando los puntos de colocación se limitan a $[0, T/2]$, la región $(T/2, T]$ constituye simultáneamente extrapolación de datos y extrapolación fuera del dominio de colocación.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.72\textwidth]{../outputs/figures/fig3_horizontes_colocacion.pdf}
+\includegraphics[width=0.58\textwidth]{../outputs/figures/fig3_horizontes_colocacion.pdf}
 \caption{Error promedio $\bar{\epsilon}$ (escala logarítmica) en los horizontes $H \in \{T/8, T/4, T/2\}$ para $N=20$ sin reentrenamiento.}
 \label{fig:horizontes}
 \end{figure}
