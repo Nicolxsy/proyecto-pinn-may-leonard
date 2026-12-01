@@ -1,4 +1,4 @@
-\documentclass[10pt,letterpaper]{article}
+\documentclass[10pt,letterpaper,twocolumn]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-tabla]{babel}
@@ -6,112 +6,165 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{booktabs}
-\usepackage[margin=1.55cm,top=1.65cm,bottom=1.5cm]{geometry}
+\usepackage{colortbl}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[margin=1.62cm,top=1.78cm,bottom=1.65cm,columnsep=0.60cm]{geometry}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 
+\definecolor{udwine}{HTML}{7A1C1C}
+\definecolor{udslate}{HTML}{2B2D42}
+\definecolor{udtint}{HTML}{F8F1F1}
+
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small\textit{Universidad Distrital Francisco José de Caldas}}
-\rhead{\small\textit{NN vs. PINN -- Fundamentos de Ciencias de Sistemas}}
-\rfoot{\thepage}
+\lhead{\footnotesize\textit{\textcolor{udwine}{Universidad Distrital Francisco José de Caldas}}}
+\rhead{\footnotesize\textit{\textcolor{udslate}{NN vs. PINN -- Fundamentos de Ciencias de Sistemas}}}
+\rfoot{\footnotesize\textcolor{udslate}{\thepage}}
 \setlength{\headheight}{15pt}
-\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{udwine}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{udslate!50}\leaders\hrule height \footrulewidth\hfill}}
 
-\setlength{\parskip}{2.5pt}
-\setlength{\parindent}{1em}
-\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
-\setlength{\floatsep}{5pt plus 2pt minus 2pt}
-\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \rfoot{\footnotesize\textcolor{udslate}{\thepage}}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{udslate!50}\leaders\hrule height \footrulewidth\hfill}}%
+}
+
+\titleformat{\section}
+  {\normalfont\normalsize\bfseries\color{udwine}}
+  {\thesection.}{0.5em}{}[\vspace{-3pt}\color{udwine!45}\titlerule]
+\titlespacing*{\section}{0pt}{7pt plus 2pt minus 1pt}{4pt plus 1pt minus 1pt}
+
+\captionsetup{font=footnotesize,labelfont={bf,color=udwine},skip=3.5pt}
+
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{0.9em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
 
 \begin{document}
 
+\twocolumn[
 \begin{center}
-    {\small\textbf{Universidad Distrital Francisco José de Caldas} $\cdot$ Facultad de Ingeniería $\cdot$ Ingeniería de Sistemas $\cdot$ Fundamentos de Ciencias de Sistemas}\\[3pt]
-    \rule{\linewidth}{0.5mm}\\[4pt]
-    {\large\textbf{Predicción de los estados de un sistema no lineal: redes neuronales informadas por la física frente a redes neuronales convencionales}}\\[2pt]
-    {\normalsize\textbf{Modelo de competencia cíclica de tres especies de May--Leonard}}\\[3pt]
-    \rule{\linewidth}{0.5mm}\\[4pt]
-    {\small Sergio Nicolas Osorio Guevara -- Cód.\ 20241020073}\\[2pt]
+    {\footnotesize\textbf{\textcolor{udwine}{UNIVERSIDAD DISTRITAL FRANCISCO JOSÉ DE CALDAS}} \textcolor{udslate}{$\cdot$ Facultad de Ingeniería $\cdot$ Ingeniería de Sistemas $\cdot$ Fundamentos de Ciencias de Sistemas}}\par\vspace{3pt}
+    {\color{udwine}\rule{\linewidth}{0.65mm}}\par\vspace{4pt}
+    {\large\textbf{\textcolor{udslate}{Predicción de los estados de un sistema no lineal: redes neuronales informadas por la física frente a redes neuronales convencionales}}}\par\vspace{2pt}
+    {\normalsize\textbf{\textcolor{udwine}{Modelo de competencia cíclica de tres especies de May--Leonard}}}\par\vspace{3pt}
+    {\color{udwine}\rule{\linewidth}{0.35mm}}\par\vspace{4pt}
+    {\small\textbf{Sergio Nicolas Osorio Guevara} -- Cód.\ 20241020073}\par\vspace{1pt}
     {\footnotesize Video: \texttt{[ENLACE\_YOUTUBE]} \quad|\quad Código: \url{https://github.com/Nicolxsy/proyecto-pinn-may-leonard}}
 \end{center}
-\vspace{-0.25cm}
+\vspace{4pt}
+]
+\thispagestyle{plain}
 
 \section{Introducción}
 
-En ecología microbiana y dinámica de poblaciones, el modelo de competencia cíclica de tres especies de May--Leonard (1975) describe interacciones no transitivas del tipo piedra-papel-tijera, como las observadas entre cepas de \textit{E.~coli} o comunidades de fitoplancton. A diferencia de los sistemas conservativos clásicos, este modelo no lineal exhibe transitorios oscilatorios amortiguados o ciclos heteroclínicos según el balance de competencia interespecífica. En este trabajo se compara la capacidad de generalización y extrapolación de una red neuronal convencional (NN) entrenada únicamente con datos ruidosos frente a una red neuronal informada por la física (PINN) que incorpora el residuo de las ecuaciones diferenciales ordinarias (EDO) mediante diferenciación automática.
+En ecología microbiana y dinámica de poblaciones, el modelo de competencia cíclica de tres especies de May--Leonard (1975) describe interacciones no transitivas tipo piedra-papel-tijera, presentes en cepas de \textit{E.~coli} o comunidades de fitoplancton. A diferencia de los sistemas conservativos clásicos, este modelo no lineal exhibe transitorios oscilatorios amortiguados o ciclos heteroclínicos según el balance de competencia interespecífica. En este trabajo se compara la capacidad de generalización y extrapolación de una red neuronal convencional (NN) entrenada únicamente con datos ruidosos frente a una red neuronal informada por la física (PINN) que incorpora el residuo de las ecuaciones diferenciales ordinarias (EDO) mediante diferenciación automática.
 
-El sistema en espacio de estados $\dot{x} = f(x, t; p)$ con $x(t) = [x_1(t), x_2(t), x_3(t)]^T \in \mathbb{R}^3$ representa las densidades poblacionales normalizadas respecto a la capacidad de carga (adimensionales) en función del tiempo adimensional $t$:
+El sistema en espacio de estados $\dot{x} = f(x, t; p)$ con $x(t) = [x_1(t), x_2(t), x_3(t)]^T \in \mathbb{R}^3$ modela las densidades poblacionales normalizadas respecto a su capacidad de carga (adimensionales) en función del tiempo adimensional $t$:
 \begin{equation}
-\dot{x}_1 = r_1 x_1(1 - x_1 - \alpha x_2 - \beta x_3), \quad
-\dot{x}_2 = r_2 x_2(1 - \beta x_1 - x_2 - \alpha x_3), \quad
-\dot{x}_3 = r_3 x_3(1 - \alpha x_1 - \beta x_2 - x_3).
+\begin{aligned}
+\dot{x}_1 &= r_1 x_1(1 - x_1 - \alpha x_2 - \beta x_3), \\
+\dot{x}_2 &= r_2 x_2(1 - \beta x_1 - x_2 - \alpha x_3), \\
+\dot{x}_3 &= r_3 x_3(1 - \alpha x_1 - \beta x_2 - x_3).
+\end{aligned}
 \label{eq:may_leonard}
 \end{equation}
-Se fijaron tasas intrínsecas de crecimiento $r_1 = r_2 = r_3 = 1.0$, coeficientes de competencia $\alpha = 0.20$ y $\beta = 1.55$, y condición inicial $x_0 = [0.70, 0.20, 0.10]^T$. Dado que $\alpha + \beta = 1.75 < 2$, además de los equilibrios de frontera $(0,0,0)$, $(1,0,0)$, $(0,1,0)$ y $(0,0,1)$, existe un equilibrio interior de coexistencia $x^* = \frac{1}{1+\alpha+\beta}(1,1,1) \approx (0.3636, 0.3636, 0.3636)^T$. Al evaluar la matriz Jacobiana $J(x^*)$ se obtienen los valores propios $\lambda_1 = -1.0$ y $\lambda_{2,3} = -0.04545 \pm 0.42514i$, cuya parte real estrictamente negativa confirma que $x^*$ es un foco espiral localmente asintóticamente estable, con periodo local de oscilación $P = 2\pi / |\mathrm{Im}(\lambda_2)| \approx 14.7791$. El horizonte temporal $T = 40.0$ se escogió dentro del rango $[40, 50]$ para contener $\sim 1.35$ ciclos oscilatorios completos en la zona de interpolación $[0, T/2] = [0, 20.0]$ y el subsecuente amortiguamiento espiral hacia $x^*$ en la zona de extrapolación $(T/2, T] = (20.0, 40.0]$.
+Se fijaron tasas intrínsecas $r_1 = r_2 = r_3 = 1.0$, coeficientes $\alpha = 0.20$ y $\beta = 1.55$, y condición inicial $x_0 = [0.70, 0.20, 0.10]^T$. Como $\alpha + \beta = 1.75 < 2$, además de los equilibrios de frontera $(0,0,0)$, $(1,0,0)$, $(0,1,0)$ y $(0,0,1)$, existe un equilibrio interior de coexistencia $x^* = \frac{1}{1+\alpha+\beta}(1,1,1) \approx (0.3636, 0.3636, 0.3636)^T$. El Jacobiano $J(x^*)$ posee valores propios $\lambda_1 = -1.0$ y $\lambda_{2,3} = -0.04545 \pm 0.42514i$, cuya parte real negativa confirma que $x^*$ es un foco espiral localmente asintóticamente estable, con periodo local $P = 2\pi / |\mathrm{Im}(\lambda_2)| \approx 14.7791$. Se eligió $T = 40.0$ dentro de $[40, 50]$ para alojar $\sim 1.35$ ciclos en interpolación $[0, T/2] = [0, 20.0]$ y el amortiguamiento espiral hacia $x^*$ en extrapolación $(T/2, T] = (20.0, 40.0]$.
 
-La solución de referencia $x(t)$ se integró con Runge--Kutta adaptativo (\texttt{DOP853}, \texttt{rtol}=$10^{-8}$, \texttt{atol}=$10^{-10}$), obteniendo amplitudes $A = [0.6054, 0.5387, 0.5891]$ sobre $5000$ puntos en $[0, T]$. Las $N \in \{5, 10, 20, 50\}$ observaciones de entrenamiento $t_i \in [0, T/2]$ se contaminaron con ruido gaussiano independiente $\eta_{i,k} \sim \mathcal{N}(0, (0.02 A_k)^2)$ y semilla fija ($42$). Para garantizar una comparación estrictamente justa, tanto la NN como las variantes PINN comparten una arquitectura MLP $1 \to 64 \to 64 \to 64 \to 64 \to 3$ con activaciones $\tanh$, inicialización Xavier y normalización interna de entrada $\tau = 2t/T - 1 \in [-1, 1]$. Cada modelo parte exactamente de los mismos pesos iniciales clonados bit a bit y utiliza idéntico esquema de optimización (\texttt{Adam} durante $1000$ épocas con \texttt{CosineAnnealingLR}, $\mathrm{lr}=3\times 10^{-3}$, seguido de \texttt{L-BFGS} hasta $1000$ iteraciones en precisión \texttt{float32} sobre GPU RTX~3050). La NN minimiza $\mathcal{L}_{\text{NN}}(\theta) = \frac{1}{N}\sum_{i=1}^N \|\hat{x}(t_i;\theta) - x_i^{\text{obs}}\|_2^2 + \lambda_0 \|\hat{x}(0;\theta) - x_0\|_2^2$, mientras la PINN añade el residuo físico $\mathcal{L}_{\text{PINN}}(\theta) = \mathcal{L}_{\text{NN}}(\theta) + \frac{\lambda_f}{M}\sum_{j=1}^M \|\frac{d\hat{x}}{dt}(t_j;\theta) - f(\hat{x}(t_j;\theta), t_j; p)\|_2^2$ calculado mediante diferenciación automática respecto a $t$, con pesos calibrados $\lambda_0 = \lambda_f = 20.0$ y $M = 400$ puntos de colocación. La precisión en cada estado $k$ sobre $L = 1000$ puntos se cuantifica mediante $\epsilon_k = \frac{1}{A_k}\sqrt{\frac{1}{L}\sum_{l=1}^L (\hat{x}_k(t_l) - x_k(t_l))^2}$.
+La solución de referencia $x(t)$ se integró con Runge--Kutta adaptativo (\texttt{DOP853}, \texttt{rtol}=$10^{-8}$, \texttt{atol}=$10^{-10}$), obteniendo amplitudes $A = [0.6054, 0.5387, 0.5891]$ sobre $5000$ puntos en $[0, T]$. Las $N \in \{5, 10, 20, 50\}$ observaciones $t_i \in [0, 20.0]$ se contaminaron con ruido gaussiano independiente $\eta_{i,k} \sim \mathcal{N}(0, (0.02 A_k)^2)$ y semilla fija ($42$). Para garantizar paridad estricta, la NN y las variantes PINN comparten un MLP $1 \to 64 \to 64 \to 64 \to 64 \to 3$ con activaciones $\tanh$, inicialización Xavier y normalización interna $\tau = 2t/T - 1 \in [-1, 1]$. Cada modelo clona bit a bit los mismos pesos iniciales y usa idéntico optimizador (\texttt{Adam} $1000$ épocas con \texttt{CosineAnnealingLR}, $\mathrm{lr}=3\times 10^{-3}$, más \texttt{L-BFGS} hasta $1000$ iteraciones en \texttt{float32} sobre GPU RTX~3050). La NN minimiza~\eqref{eq:lnn} y la PINN añade el residuo físico en $M=400$ puntos de colocación~\eqref{eq:lpinn} con $\lambda_0 = \lambda_f = 20.0$:
+\begin{equation}
+\mathcal{L}_{\text{NN}}(\theta) = \frac{1}{N}\sum_{i=1}^N \|\hat{x}(t_i;\theta) - x_i^{\text{obs}}\|_2^2 + \lambda_0 \|\hat{x}(0;\theta) - x_0\|_2^2,
+\label{eq:lnn}
+\end{equation}
+{\small
+\begin{equation}
+\mathcal{L}_{\text{PINN}}(\theta) = \mathcal{L}_{\text{NN}}(\theta) + \frac{\lambda_f}{M}\sum_{j=1}^M \Big\|\frac{d\hat{x}}{dt}(t_j;\theta) - f(\hat{x}(t_j;\theta), t_j; p)\Big\|_2^2.
+\label{eq:lpinn}
+\end{equation}
+}
+El error por estado $k$ sobre $L = 1000$ puntos se evalúa mediante la métrica normalizada por amplitud:
+\begin{equation}
+\epsilon_k = \frac{1}{A_k}\sqrt{\frac{1}{L}\sum_{l=1}^L \big(\hat{x}_k(t_l) - x_k(t_l)\big)^2}.
+\label{eq:eps}
+\end{equation}
 
 \section{Análisis de resultados}
 
-\begin{figure}[H]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.84\textwidth]{../outputs/figures/fig1_referencia_fase.pdf}
+\includegraphics[width=0.92\textwidth]{../outputs/figures/fig1_referencia_fase.pdf}
 \caption{Solución de referencia del sistema May--Leonard en $[0, T]$ con $T=40.0$ (izquierda) y trayectoria en el espacio de fase 3D convergiendo al equilibrio interior $x^* \approx (0.3636, 0.3636, 0.3636)^T$ (derecha).}
 \label{fig:ref_fase}
-\end{figure}
+\end{figure*}
 
-La Figura~\ref{fig:ref_fase} ilustra la dinámica de referencia del sistema ecológico: la especie inicial dominante $x_1(0)=0.70$ suprime a $x_2$ mientras cede ante $x_3$, generando rotaciones cíclicas amortiguadas en el espacio de fase 3D alrededor de $x^*$. En la Tabla~\ref{tab:exp2_5} se resumen los errores $\epsilon_k$ por zona y cantidad de datos $N$, junto con los tiempos de entrenamiento cronometrados en GPU. En la zona de interpolación $[0, 20.0]$, la PINN-global supera sistemáticamente a la NN para todo $N$, alcanzando errores medios $\bar{\epsilon}_{\text{int}}$ entre $0.0062$ ($N=20$) y $0.0137$ ($N=5$), frente a $0.0424$--$0.1340$ de la NN; por tanto, ni siquiera con $N=50$ observaciones ruidosas ($\bar{\epsilon}_{\text{int}}=0.0576$) la NN alcanza a la PINN-global ($\bar{\epsilon}_{\text{int}}=0.0087$), debido a que la regularización física filtra el ruido de medición. En extrapolación $(20.0, 40.0]$, la NN diverge severamente ($\bar{\epsilon}_{\text{ext}}$ entre $1.2642$ y $5.4069$, empeorando al incrementar $N$ por sobreajuste local), mientras la PINN-global mantiene el error acotado entre $0.0685$ ($N=5$) y $0.0935$ ($N=50$).
-
-\begin{table}[H]
+\begin{figure*}[t]
 \centering
-\caption{Error normalizado $\epsilon_k$ en interpolación $[0, 20.0]$ y extrapolación $(20.0, 40.0]$, y tiempo de entrenamiento ($s$) para NN y PINN-global en $N \in \{5, 10, 20, 50\}$ ($M=400$, RTX~3050).}
-\label{tab:exp2_5}
-\small
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}clcccccccc@{}}
-\toprule
-$N$ & Modelo & $\epsilon_1^{\text{int}}$ & $\epsilon_2^{\text{int}}$ & $\epsilon_3^{\text{int}}$ & $\bar{\epsilon}_{\text{int}}$ & $\epsilon_1^{\text{ext}}$ & $\epsilon_2^{\text{ext}}$ & $\epsilon_3^{\text{ext}}$ & $\bar{\epsilon}_{\text{ext}}$ / Tiempo (s) \\
-\midrule
-5  & NN          & 0.0749 & 0.1912 & 0.1358 & 0.1340 & 0.5840 & 1.4365 & 1.7722 & 1.2642 / 18.63 \\
-5  & PINN-global & 0.0152 & 0.0134 & 0.0126 & 0.0137 & 0.0675 & 0.0690 & 0.0691 & 0.0685 / 54.52 \\
-10 & NN          & 0.0488 & 0.0435 & 0.0349 & 0.0424 & 3.5111 & 2.4332 & 3.4058 & 3.1167 / 29.69 \\
-10 & PINN-global & 0.0102 & 0.0108 & 0.0081 & 0.0097 & 0.0820 & 0.0877 & 0.0829 & 0.0842 / 55.20 \\
-20 & NN          & 0.0635 & 0.0291 & 0.0688 & 0.0538 & 3.2742 & 3.5690 & 1.9973 & 2.9468 / 29.15 \\
-20 & PINN-global & 0.0058 & 0.0066 & 0.0063 & 0.0062 & 0.0775 & 0.0843 & 0.0796 & 0.0804 / 54.71 \\
-50 & NN          & 0.0654 & 0.0372 & 0.0702 & 0.0576 & 4.0422 & 7.6508 & 4.5277 & 5.4069 / 29.19 \\
-50 & PINN-global & 0.0088 & 0.0109 & 0.0065 & 0.0087 & 0.0892 & 0.0985 & 0.0929 & 0.0935 / 54.29 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.88\textwidth]{../outputs/figures/fig2_predicciones_N20.pdf}
+\includegraphics[width=0.95\textwidth]{../outputs/figures/fig2_predicciones_N20.pdf}
 \caption{Predicciones de $x_1(t)$, $x_2(t)$ y $x_3(t)$ para $N=20$ observaciones ruidosas sobre la solución de referencia, comparando NN, PINN-local (colocación en $[0, 20.0]$) y PINN-global (colocación en $[0, 40.0]$).}
 \label{fig:pred_n20}
-\end{figure}
+\end{figure*}
 
-La Figura~\ref{fig:pred_n20} evidencia cualitativamente la diferencia entre los tres enfoques para $N=20$. Mientras la NN ajusta de forma oscilante los puntos observados y crece sin acotamiento físico tras $t=20.0$, la PINN-global reproduce fielmente la fase y el amortiguamiento en todo $[0, 40.0]$. Al restringir los $M=400$ puntos de colocación a $[0, T/2]$ (PINN-local, tiempo $55.86\text{ s}$), el error de interpolación cae a $\bar{\epsilon}_{\text{int}} = 0.0026$ ($\epsilon = [0.0029, 0.0024, 0.0024]$), pero fuera del dominio de colocación la predicción se degrada hasta $\bar{\epsilon}_{\text{ext}} = 0.6029$ ($\epsilon = [0.8013, 0.1948, 0.8127]$). Esto demuestra que la extrapolación de datos observados en $(T/2, T]$ solo resulta precisa cuando las restricciones de la EDO se imponen también sobre dicho intervalo; cuando los puntos de colocación se limitan a $[0, T/2]$, la región $(T/2, T]$ constituye simultáneamente extrapolación de datos y extrapolación fuera del dominio de colocación.
+La Figura~\ref{fig:ref_fase} muestra la dinámica ecológica de referencia: la especie inicial dominante $x_1(0)=0.70$ suprime a $x_2$ mientras cede ante $x_3$, describiendo rotaciones espirales amortiguadas hacia $x^*$. En la Tabla~\ref{tab:exp2_5} se reportan los errores $\epsilon_k$ por zona y tamaño muestral $N$, junto con el tiempo de entrenamiento en GPU. En interpolación $[0, 20.0]$, la PINN-global supera sistemáticamente a la NN en todos los valores de $N$, con $\bar{\epsilon}_{\text{int}}$ entre $0.0062$ ($N=20$) y $0.0137$ ($N=5$), frente a $0.0424$--$0.1340$ de la NN; ni siquiera con $N=50$ datos ruidosos ($\bar{\epsilon}_{\text{int}}=0.0576$) la NN iguala a la PINN-global ($\bar{\epsilon}_{\text{int}}=0.0087$), pues la restricción física filtra el ruido de medición. En extrapolación $(20.0, 40.0]$, la NN diverge severamente ($\bar{\epsilon}_{\text{ext}}$ de $1.2642$ a $5.4069$, agravándose al aumentar $N$ por sobreajuste local), mientras la PINN-global mantiene el error acotado entre $0.0685$ ($N=5$) y $0.0935$ ($N=50$).
 
+\begin{table*}[t]
+\centering
+\caption{Error normalizado $\epsilon_k$ en interpolación $[0, 20.0]$ y extrapolación $(20.0, 40.0]$, y tiempo de entrenamiento ($s$) para NN y PINN-global con $N \in \{5, 10, 20, 50\}$ ($M=400$, RTX~3050).}
+\label{tab:exp2_5}
+\footnotesize
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{@{}clccccccccr@{}}
+\toprule
+& & \multicolumn{4}{c}{\textbf{Interpolación $[0, 20.0]$}} & \multicolumn{4}{c}{\textbf{Extrapolación $(20.0, 40.0]$}} & \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+$N$ & Modelo & $\epsilon_1^{\text{int}}$ & $\epsilon_2^{\text{int}}$ & $\epsilon_3^{\text{int}}$ & $\bar{\epsilon}_{\text{int}}$ & $\epsilon_1^{\text{ext}}$ & $\epsilon_2^{\text{ext}}$ & $\epsilon_3^{\text{ext}}$ & $\bar{\epsilon}_{\text{ext}}$ & Tiempo (s) \\
+\midrule
+5  & NN          & 0.0749 & 0.1912 & 0.1358 & 0.1340 & 0.5840 & 1.4365 & 1.7722 & 1.2642 & 18.63 \\
+\rowcolor{udtint}
+5  & PINN-global & 0.0152 & 0.0134 & 0.0126 & \textbf{0.0137} & 0.0675 & 0.0690 & 0.0691 & \textbf{0.0685} & 54.52 \\
+10 & NN          & 0.0488 & 0.0435 & 0.0349 & 0.0424 & 3.5111 & 2.4332 & 3.4058 & 3.1167 & 29.69 \\
+\rowcolor{udtint}
+10 & PINN-global & 0.0102 & 0.0108 & 0.0081 & \textbf{0.0097} & 0.0820 & 0.0877 & 0.0829 & \textbf{0.0842} & 55.20 \\
+20 & NN          & 0.0635 & 0.0291 & 0.0688 & 0.0538 & 3.2742 & 3.5690 & 1.9973 & 2.9468 & 29.15 \\
+\rowcolor{udtint}
+20 & PINN-global & 0.0058 & 0.0066 & 0.0063 & \textbf{0.0062} & 0.0775 & 0.0843 & 0.0796 & \textbf{0.0804} & 54.71 \\
+50 & NN          & 0.0654 & 0.0372 & 0.0702 & 0.0576 & 4.0422 & 7.6508 & 4.5277 & 5.4069 & 29.19 \\
+\rowcolor{udtint}
+50 & PINN-global & 0.0088 & 0.0109 & 0.0065 & \textbf{0.0087} & 0.0892 & 0.0985 & 0.0929 & \textbf{0.0935} & 54.29 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+La Figura~\ref{fig:pred_n20} contrasta cualitativamente los tres modelos para $N=20$. La NN interpola con ondulaciones espurias y diverge tras $t=20.0$, mientras la PINN-global reproduce fielmente la fase y el amortiguamiento en todo $[0, 40.0]$. Al restringir los $M=400$ puntos de colocación a $[0, T/2]$ (PINN-local, $55.86\text{ s}$), el error en interpolación desciende a $\bar{\epsilon}_{\text{int}} = 0.0026$ ($\epsilon = [0.0029, 0.0024, 0.0024]$), pero fuera del dominio de colocación cae a $\bar{\epsilon}_{\text{ext}} = 0.6029$ ($\epsilon = [0.8013, 0.1948, 0.8127]$). Ello distingue la extrapolación de datos de la extrapolación fuera del dominio de colocación: sin puntos de colocación en $(T/2, T]$, la PINN carece de guía física en el horizonte futuro.
+
+\newpage
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.58\textwidth]{../outputs/figures/fig3_horizontes_colocacion.pdf}
+\includegraphics[width=\columnwidth]{../outputs/figures/fig3_horizontes_colocacion.pdf}
 \caption{Error promedio $\bar{\epsilon}$ (escala logarítmica) en los horizontes $H \in \{T/8, T/4, T/2\}$ para $N=20$ sin reentrenamiento.}
 \label{fig:horizontes}
 \end{figure}
 
-En el experimento de horizonte de predicción (Figura~\ref{fig:horizontes}), evaluado sin reentrenar los modelos de $N=20$ sobre $(T/2, T/2+H]$, la NN pasa de $\bar{\epsilon}=0.1367$ en $H=T/8$ a $0.5402$ en $H=T/4$ y $2.9468$ en $H=T/2$. La PINN-local muestra igualmente un crecimiento rápido ($0.1617 \to 0.4476 \to 0.6029$), mientras que la PINN-global mantiene el error contenido en todo el horizonte ($0.0371 \to 0.0596 \to 0.0804$). En cuanto al costo computacional, la diferenciación automática de las tres componentes del residuo físico incrementa el tiempo de entrenamiento de la PINN desde $29.15\text{ s}$ (NN) hasta $54.71\text{ s}$ (PINN-global) y $55.86\text{ s}$ (PINN-local) para $N=20$, lo que representa un factor de costo de $1.88\times$ a $1.92\times$ (y entre $1.86\times$ y $2.93\times$ a través de todo $N$).
+En el experimento de horizonte de predicción (Figura~\ref{fig:horizontes}), evaluado sin reentrenar sobre $(T/2, T/2+H]$, la NN escala de $\bar{\epsilon}=0.1367$ ($H=T/8$) a $0.5402$ ($T/4$) y $2.9468$ ($T/2$), y la PINN-local crece de $0.1617$ a $0.4476$ y $0.6029$, mientras la PINN-global permanece contenida ($0.0371 \to 0.0596 \to 0.0804$). Computacionalmente, evaluar por diferenciación automática las tres derivadas temporales eleva el tiempo en $N=20$ de $29.15\text{ s}$ (NN) a $54.71\text{ s}$ (PINN-global) y $55.86\text{ s}$ (PINN-local), un factor de costo de $1.88\times$ a $1.92\times$ ($1.86\times$--$2.93\times$ en todo $N$).
 
-En conclusión, la cantidad de datos $N$ no permite a la NN convencional igualar a la PINN-global ni en interpolación ($\bar{\epsilon}_{\text{int}} = 0.0576$ frente a $0.0087$ en $N=50$) ni en extrapolación ($\bar{\epsilon}_{\text{ext}} = 5.4069$ frente a $0.0935$), pues sin conocimiento estructural de las EDO la red sobreajusta el ruido en $[0, T/2]$ y diverge al variar el horizonte $H$. Por el contrario, la PINN-global reduce el error de extrapolación en $N=20$ cerca de $37$ veces ($0.0804$ frente a $2.9468$) y conserva errores menores al $8.1\%$ incluso en $H=T/2$, demostrando que su principal ventaja es la capacidad de extrapolar trayectorias no lineales amortiguadas con muy pocos datos ($N=5$ logra $\bar{\epsilon}_{\text{ext}}=0.0685$), a cambio de un costo computacional $\sim 1.88\times$ superior por la diferenciación automática y de requerir que los puntos de colocación cubran el horizonte de interés para evitar la degradación observada en la PINN-local ($\bar{\epsilon}_{\text{ext}}=0.6029$).
+En conclusión, aumentar la cantidad de datos $N$ no permite a la NN alcanzar a la PINN-global ni en interpolación ($\bar{\epsilon}_{\text{int}} = 0.0576$ frente a $0.0087$ en $N=50$) ni en extrapolación ($\bar{\epsilon}_{\text{ext}} = 5.4069$ frente a $0.0935$), al sobreajustar el ruido y divergir conforme crece el horizonte $H$. Por el contrario, la PINN-global reduce el error de extrapolación en $N=20$ casi $37$ veces ($0.0804$ frente a $2.9468$) y sostiene errores inferiores al $8.1\%$ hasta $H=T/2$, destacando por su robustez con pocos datos ($N=5$ logra $\bar{\epsilon}_{\text{ext}}=0.0685$), a costa de un sobrecosto temporal de $\sim 1.88\times$ y de exigir que los puntos de colocación cubran el dominio futuro para evitar la degradación de la PINN-local ($\bar{\epsilon}_{\text{ext}}=0.6029$).
 
 \begin{thebibliography}{9}
 \bibitem{may1975}
-R.~M. May y W.~J. Leonard, ``Nonlinear aspects of competition between three species,'' \textit{SIAM Journal on Applied Mathematics}, vol.~29, n.\textsuperscript{o}~2, pp.~243--253, 1975.
+R.~M. May y W.~J. Leonard, ``Nonlinear aspects of competition between three species,'' \textit{SIAM J. Appl. Math.}, vol.~29, n.\textsuperscript{o}~2, pp.~243--253, 1975.
 \bibitem{raissi2019}
-M.~Raissi, P.~Perdikaris y G.~E. Karniadakis, ``Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations,'' \textit{Journal of Computational Physics}, vol.~378, pp.~686--707, 2019.
+M.~Raissi, P.~Perdikaris y G.~E. Karniadakis, ``Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations,'' \textit{J. Comput. Phys.}, vol.~378, pp.~686--707, 2019.
 \end{thebibliography}
 
 \end{document}
