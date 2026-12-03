@@ -4,7 +4,7 @@ Proyecto final de **Fundamentos de Ciencias de Sistemas** — comparación rigur
 
 - **Autor:** Sergio Nicolas Osorio Guevara (Cód. `20241020073`)
 - **Repositorio:** https://github.com/Nicolxsy/proyecto-pinn-may-leonard
-- **Video:** `[ENLACE_YOUTUBE]`
+- **Video:** https://youtu.be/LKcXjnbLg5M
 
 ## Estructura del Repositorio
 
