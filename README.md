@@ -32,8 +32,6 @@ proyecto_pinn_sistemas/
 ├── report/
 │   ├── reporte_pinn.tex
 │   └── reporte_pinn.pdf
-└── video/
-    └── guion_video.md
 ```
 
 ## Instalación y Reproducción
